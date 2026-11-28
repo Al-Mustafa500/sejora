@@ -1,0 +1,14 @@
+{
+  "version": "1.0.3",
+  "date": "",
+  "taille": "",
+  "telechargement": "",
+  "notes": [
+    "Gestion des réservations, des clients, des chambres et des paiements",
+    "Factures PDF dans 6 langues, taxe et identifiant fiscal configurables",
+    "Vingt devises, avec centimes quand la monnaie en a",
+    "Application disponible en 11 langues"
+  ],
+  "historique": [],
+  "sha256": ""
+}

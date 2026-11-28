@@ -1,0 +1,435 @@
+<title>Sejora</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Mise en page : bandeau haut fixe, héros en deux colonnes (texte + fenêtre de l'appli), puis sections alternées pleine largeur */
+:root{
+  --bg:#F6F8FC; --surface:#FFFFFF; --soft:#EAF0FA; --ink:#0D1B2F; --muted:#4F5F78; --line:#D7DFEC;
+  --brand:#1D4ED8; --brand-ink:#FFFFFF; --accent:#E8A33D; --ok:#0E8F5B; --hero:#0D1B2F; --hero-ink:#F2F6FF; --hero-muted:#A9B8D2;
+  --font-d:'Sora',system-ui,sans-serif; --font-b:'Figtree',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A1322; --surface:#101C31; --soft:#14233C; --ink:#EAF0FB; --muted:#9FB0CB; --line:#233453;
+  --brand:#5B8CFF; --brand-ink:#08142B; --accent:#F0B659; --ok:#3CCB8D; --hero:#07101E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A1322; --surface:#101C31; --soft:#14233C; --ink:#EAF0FB; --muted:#9FB0CB; --line:#233453;
+  --brand:#5B8CFF; --brand-ink:#08142B; --accent:#F0B659; --ok:#3CCB8D; --hero:#07101E; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--font-b);padding-inline:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-d);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.2vw,2.5rem)}
+h3{font-size:1.1rem;letter-spacing:-.01em}
+p{margin:0}
+.eyebrow{font:600 .75rem/1 var(--font-b);text-transform:uppercase;letter-spacing:.14em;color:var(--brand)}
+.lead{color:var(--muted);font-size:1.1rem;max-width:62ch}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* bandeau */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--hero)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hero);color:var(--hero-ink);border-bottom:1px solid #ffffff1f}
+.bar{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.25rem var(--font-d);text-decoration:none;letter-spacing:-.02em}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,#3D6BFF,#1A3FB5);display:grid;place-items:center;position:relative}
+.logo i img{width:100%;height:100%;border-radius:9px;object-fit:cover;position:absolute;inset:0}
+.logo i.img::after{display:none}
+.logo i::after{content:"";width:12px;height:14px;border:2px solid var(--accent);border-radius:2px 2px 0 0;border-bottom:none;display:block}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:500;font-size:.95rem;color:var(--hero-muted)}
+nav a:hover{color:var(--hero-ink);background:#ffffff14}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;border:0;font:600 1rem var(--font-b);cursor:pointer;text-decoration:none;background:var(--brand);color:var(--brand-ink)}
+.btn:hover{filter:brightness(1.08)}
+.btn.sec{background:transparent;color:inherit;border:1px solid currentColor;opacity:.9}
+.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+.theme{background:transparent;border:1px solid #ffffff33;color:var(--hero-ink);border-radius:8px;width:38px;height:38px;cursor:pointer;font-size:1rem}
+@media(max-width:860px){nav{display:none}.bar{justify-content:space-between}}
+
+/* héros */
+.hero{background:var(--hero);color:var(--hero-ink);padding-block:64px 80px;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% 30%;height:80%;background:radial-gradient(closest-side,#2f5bff55,transparent);pointer-events:none}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;position:relative}
+.hero h1{font-size:clamp(2.2rem,5vw,3.7rem);margin:18px 0 18px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{color:var(--hero-muted)}
+.hero .eyebrow{color:var(--accent)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:32px;color:var(--hero-muted);font-size:.92rem}
+.facts b{color:var(--hero-ink);font-family:var(--font-d);font-size:1.15rem;display:block}
+@media(max-width:900px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* fenêtre de l'appli */
+.win{background:var(--surface);color:var(--ink);border-radius:14px;box-shadow:0 30px 80px #0008,0 0 0 1px #ffffff1a;overflow:hidden;font-size:.82rem}
+.win .top{display:flex;gap:6px;align-items:center;padding:10px 14px;background:var(--soft);border-bottom:1px solid var(--line);color:var(--muted)}
+.win .top span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.win .top b{margin-left:8px;font-weight:600}
+.win .body{display:grid;grid-template-columns:150px minmax(0,1fr)}
+.side{padding:14px 10px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;color:var(--muted)}
+.side div{padding:6px 10px;border-radius:7px}
+.side .on{background:var(--soft);color:var(--ink);font-weight:600}
+.main{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.card small{color:var(--muted);display:block}
+.card strong{font:700 1.3rem var(--font-d)}
+.rows{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;padding:9px 12px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;background:var(--soft);color:var(--muted);font-weight:600}
+.st-ok{color:var(--ok);font-weight:600}.st-w{color:#B26A00;font-weight:600}
+:root[data-theme="dark"] .st-w{color:#F0B659}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .st-w{color:#F0B659}}
+.ex{font-size:.72rem;color:var(--muted);text-align:right}
+@media(max-width:560px){.win .body{grid-template-columns:minmax(0,1fr)}.side{display:none}.cards{grid-template-columns:1fr 1fr}.cards .card:last-child{display:none}}
+
+/* sections */
+section{padding-block:84px}
+section.alt{background:var(--surface);border-block:1px solid var(--line)}
+.head{display:flex;flex-direction:column;gap:14px;margin-bottom:44px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.f{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s}
+section.alt .f{background:var(--bg)}
+.f:hover{transform:translateY(-3px);border-color:var(--brand)}
+.f svg{width:30px;height:30px;stroke:var(--brand);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.f p{color:var(--muted);font-size:.97rem}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);gap:32px}}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:.92rem}
+.panel{background:var(--soft);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.panel h3{font-size:1rem;color:var(--muted);font-weight:600}
+.tl{display:grid;gap:0;position:relative}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding-bottom:26px;position:relative}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step b{width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font:700 .95rem var(--font-d)}
+.step p{color:var(--muted)}
+
+/* téléchargement */
+.dl{background:var(--hero);color:var(--hero-ink);border-radius:24px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}
+.dl .lead{color:var(--hero-muted)}
+.dl .eyebrow{color:var(--accent)}
+.ver{background:#ffffff0f;border:1px solid #ffffff22;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.ver dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:.95rem}
+.ver dt{color:var(--hero-muted)}.ver dd{margin:0;font-weight:600}
+.reqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.reqs div{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.reqs small{color:var(--muted);display:block}
+@media(max-width:860px){.dl{grid-template-columns:minmax(0,1fr)}}
+.notes{margin:0;padding-left:1.1em;color:var(--muted)}
+.notes li{margin:4px 0}
+
+/* faq */
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 20px}
+details+details{margin-top:10px}
+summary{cursor:pointer;padding:18px 0;font:600 1.02rem var(--font-d);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--brand)}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 18px;color:var(--muted);max-width:70ch}
+footer{background:var(--hero);color:var(--hero-muted);padding-block:44px;font-size:.92rem}
+footer .row2{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer a{color:var(--hero-ink)}
+
+/* animations (toutes éteintes si le visiteur préfère moins de mouvement) */
+@keyframes monte{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes lueur{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-6%,-8%) scale(1.12)}}
+@keyframes pop{from{opacity:.25;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pouls{0%{box-shadow:0 0 0 0 #5B8CFF88}70%{box-shadow:0 0 0 14px #5B8CFF00}100%{box-shadow:0 0 0 0 #5B8CFF00}}
+@keyframes clignote{0%,100%{opacity:1}50%{opacity:.35}}
+.hero .grid>div:first-child>*{animation:monte .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .grid>div:first-child>*:nth-child(2){animation-delay:.08s}
+.hero .grid>div:first-child>*:nth-child(3){animation-delay:.16s}
+.hero .grid>div:first-child>*:nth-child(4){animation-delay:.24s}
+.hero .grid>div:first-child>*:nth-child(5){animation-delay:.32s}
+.hero .grid>div:last-child{animation:monte .9s .2s cubic-bezier(.2,.7,.2,1) both}
+.hero .win{animation:flotte 7s ease-in-out 1.2s infinite}
+.hero::before{animation:lueur 12s ease-in-out infinite}
+.pop{animation:pop .6s cubic-bezier(.2,.7,.2,1) both}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;animation:clignote 1.6s infinite}
+.card strong,.row .st-ok,.row .st-w{transition:color .4s}
+.row{transition:background .5s}
+.row.flash{background:var(--soft)}
+.f svg path,.f svg rect,.f svg circle{stroke-dasharray:140;stroke-dashoffset:0;transition:stroke-dashoffset .9s ease}
+.f:hover svg path,.f:hover svg rect,.f:hover svg circle{stroke-dashoffset:140;animation:trace .9s ease forwards}
+@keyframes trace{from{stroke-dashoffset:140}to{stroke-dashoffset:0}}
+.btn:not([aria-disabled=true]){transition:transform .15s,filter .15s}
+.btn:not([aria-disabled=true]):hover{transform:translateY(-2px)}
+#dl-btn:not([aria-disabled=true]){animation:pouls 2.2s infinite}
+.chip{transition:transform .15s,border-color .15s}
+.chip:hover{transform:translateY(-2px);border-color:var(--brand)}
+.step b{transition:transform .2s}
+.step:hover b{transform:scale(1.12)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#haut" aria-label="Sejora, accueil"><i id="logo-marque"><img src="logo.png" alt="" onload="this.parentNode.classList.add('img')" onerror="this.remove()"></i>Sejora</a>
+    <nav aria-label="Sections">
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#monde">International</a>
+      <a href="#donnees">Vos données</a>
+      <a href="#telechargement">Télécharger</a>
+      <a href="#miseajour">Mises à jour</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Changer de thème">◐</button>
+  </div>
+</header>
+
+<main id="haut">
+<div class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow">Logiciel de gestion hôtelière</span>
+      <h1>Gérez votre hôtel <em>sans vous perdre</em> dans les papiers.</h1>
+      <p class="lead">Réservations, clients, chambres, paiements, factures, stock et comptabilité dans un seul logiciel qui s'installe sur votre ordinateur et marche sans Internet.</p>
+      <div class="cta">
+        <a class="btn" href="#telechargement" id="cta-dl">Télécharger pour Windows</a>
+        <a class="btn sec" href="#fonctionnalites">Voir ce que fait Sejora</a>
+      </div>
+      <div class="facts">
+        <span><b data-n="11">11</b>langues</span>
+        <span><b data-n="20">20</b>devises</span>
+        <span><b data-n="0">0</b>connexion requise</span>
+      </div>
+    </div>
+    <div>
+      <div class="win" role="img" aria-label="Aperçu du tableau de bord de Sejora avec des données d'exemple">
+        <div class="top"><span></span><span></span><span></span><b>Sejora</b><em style="margin-left:auto;font-style:normal;font-size:.72rem"><span class="live" style="width:8px;height:8px;margin-right:6px"></span>en direct</em></div>
+        <div class="body">
+          <div class="side">
+            <div class="on">Tableau de bord</div><div>Alertes</div><div>Réservations</div><div>Clients</div><div>Chambres</div><div>Paiements</div><div>Factures</div><div>Comptabilité</div><div>Stock</div>
+          </div>
+          <div class="main">
+            <div class="cards">
+              <div class="card"><small>Chambres occupées</small><strong id="occ">8 / 12</strong></div>
+              <div class="card"><small>Arrivées du jour</small><strong>3</strong></div>
+              <div class="card"><small>Départs du jour</small><strong>2</strong></div>
+            </div>
+            <div class="rows">
+              <div class="row"><span>Client</span><span>Chambre</span><span>Paiement</span></div>
+              <div class="row"><span>Client exemple A</span><span>Chambre 4</span><span class="st-ok">Soldé</span></div>
+              <div class="row" id="ligneB"><span>Client exemple B</span><span>Chambre 7</span><span class="st-w" id="payB">Reste à payer</span></div>
+              <div class="row"><span>Client exemple C</span><span>Chambre 9</span><span class="st-ok">Soldé</span></div>
+            </div>
+            <div class="ex">Données d'exemple</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="fonctionnalites">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Fonctionnalités</span><h2>Tout ce qu'une réception utilise chaque jour</h2><p class="lead">Chaque module se parle : un paiement met à jour le séjour, un séjour alimente la facture, une facture retrouve son client.</p></div>
+    <div class="feat">
+      <article class="f"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>Réservations</h3><p>Séjours à la nuit ou à la journée, plusieurs chambres pour un même client, report ou annulation à tout moment, origine de la réservation (Booking.com, téléphone, sur place).</p></article>
+      <article class="f"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></svg><h3>Clients</h3><p>Fiche complète et historique. Téléphone et date de naissance facultatifs, client sans pièce d'identité accepté et complété plus tard.</p></article>
+      <article class="f"><svg viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 011-1h9a1 1 0 011 1v16M15 9h4a1 1 0 011 1v11M2 21h20M8 8h3M8 12h3M8 16h3"/></svg><h3>Chambres et bâtiments</h3><p>Identifiants libres (un numéro ou un nom), types de chambre, bâtiments, maintenance avec note et historique.</p></article>
+      <article class="f"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg><h3>Paiements</h3><p>Règlements en plusieurs fois, dépenses annexes (restaurant, bar), articles pris dans le stock. Un paiement ne dépasse jamais ce qui reste à payer.</p></article>
+      <article class="f"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg><h3>Factures PDF</h3><p>Brouillon, validation, numérotation, facture proforma ou d'avance, au nom d'une entreprise si besoin. Six langues, taxe et identifiant fiscal réglables.</p></article>
+      <article class="f"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></svg><h3>Stock et comptabilité</h3><p>Achats par paquet, cadeaux du fournisseur, sorties tracées avec date, heure et destinataire. Vous savez où est allé chaque centime.</p></article>
+      <article class="f"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Statistiques</h3><p>Jour, semaine, mois, année : occupation, recettes, dépenses et pertes, présentées de façon lisible.</p></article>
+      <article class="f"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 00-6 6c0 5-2 6-2 7h16c0-1-2-2-2-7a6 6 0 00-6-6zM10 19a2 2 0 004 0"/></svg><h3>Alertes</h3><p>Arrivées en retard, départs dépassés, paiements en attente. Rien ne disparaît tant que vous n'avez pas décidé.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="monde">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">International</span>
+      <h2 style="margin:14px 0 16px">Un hôtel à Dakar, à Lyon ou à Casablanca</h2>
+      <p class="lead">Rien n'est figé pour un pays. Le nom, le logo, la monnaie, l'identifiant fiscal et la taxe se règlent dans la configuration.</p>
+      <ul class="checks">
+        <li><span><b>11 langues</b> pour l'application : français, anglais, espagnol, portugais, allemand, italien, russe, chinois, japonais, arabe et hindi.</span></li>
+        <li><span><b>20 devises</b> proposées, ou la vôtre. Pas de centimes en FCFA, deux ou trois décimales pour l'euro, le dollar ou le dinar tunisien.</span></li>
+        <li><span><b>Factures en 6 langues</b>, avec le montant en lettres dans la langue choisie.</span></li>
+        <li><span><b>Identifiant fiscal et taxe à votre nom</b> : NINEA, SIRET, IFU, TVA, VAT, IVA, GST… Facultatifs.</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Devises proposées</h3>
+      <div class="chips"><span class="chip">FCFA</span><span class="chip">EUR</span><span class="chip">USD</span><span class="chip">GBP</span><span class="chip">CAD</span><span class="chip">CHF</span><span class="chip">MAD</span><span class="chip">DZD</span><span class="chip">TND</span><span class="chip">NGN</span><span class="chip">GHS</span><span class="chip">KES</span><span class="chip">ZAR</span><span class="chip">AED</span><span class="chip">SAR</span><span class="chip">INR</span><span class="chip">CNY</span><span class="chip">JPY</span><span class="chip">BRL</span><span class="chip">MXN</span></div>
+      <h3>Langues</h3>
+      <div class="chips"><span class="chip">Français</span><span class="chip">English</span><span class="chip">Español</span><span class="chip">Português</span><span class="chip">Deutsch</span><span class="chip">Italiano</span><span class="chip">Русский</span><span class="chip">中文</span><span class="chip">日本語</span><span class="chip">العربية</span><span class="chip">हिन्दी</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="donnees">
+  <div class="wrap split">
+    <div class="panel">
+      <h3>Où sont vos données</h3>
+      <div class="tl">
+        <div class="step"><b>1</b><div><h3>Sur votre ordinateur</h3><p>Dans un dossier séparé du logiciel, que vous choisissez au moment de l'installation.</p></div></div>
+        <div class="step"><b>2</b><div><h3>Sauvegardées</h3><p>Une sauvegarde à chaque fermeture et avant chaque mise à jour.</p></div></div>
+        <div class="step"><b>3</b><div><h3>Jamais effacées</h3><p>On annule, on archive, on termine. L'historique garde chaque opération avec sa date et son heure.</p></div></div>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow">Vos données</span>
+      <h2 style="margin:14px 0 16px">Vos clients restent chez vous</h2>
+      <p class="lead">Sejora fonctionne sans Internet. Une coupure de connexion n'arrête ni la réception ni la facturation.</p>
+      <ul class="checks">
+        <li><span>Désinstaller le logiciel ne touche pas au dossier des données.</span></li>
+        <li><span>Une mise à jour ne perd aucune donnée.</span></li>
+        <li><span>Conçu pour rester rapide avec un très grand nombre de clients.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="telechargement">
+  <div class="wrap">
+    <div class="dl">
+      <div>
+        <span class="eyebrow">Télécharger</span>
+        <h2 style="margin:14px 0 16px">Sejora pour Windows</h2>
+        <p class="lead">Un seul installateur. Lancez-le, suivez les étapes, et le logiciel s'ouvre dans sa propre fenêtre.</p>
+        <div class="cta"><a class="btn" id="dl-btn" href="#telechargement" aria-disabled="true" target="_blank" rel="noopener">Bientôt disponible</a></div>
+      </div>
+      <div class="ver" aria-live="polite">
+        <dl>
+          <dt>Version</dt><dd id="v-num">…</dd>
+          <dt>Publiée le</dt><dd id="v-date">…</dd>
+          <dt>Taille</dt><dd id="v-size">…</dd>
+          <dt>Système</dt><dd>Windows 10 ou 11</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="reqs">
+      <div><b>Installation</b><small>Dossier au choix, y compris un autre disque que C:</small></div>
+      <div><b>Internet</b><small>Inutile pour travailler</small></div>
+      <div><b>Premier lancement</b><small>Un écran « Démarrage en cours » s'affiche, laissez-le finir</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="miseajour">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Mises à jour</span>
+      <h2 style="margin:14px 0 16px">Toujours à jour, sans rien perdre</h2>
+      <p class="lead">Chaque nouvelle version est publiée ici avec la liste de ses nouveautés. Vous installez par-dessus l'ancienne : vos données sont conservées.</p>
+      <ul class="checks">
+        <li><span>Sauvegarde automatique avant chaque mise à jour.</span></li>
+        <li><span>Installation dans le même dossier : réservations, clients et factures restent en place.</span></li>
+        <li><span>Pas besoin de désinstaller l'ancienne version : la nouvelle la remplace, sans doublon ni place perdue.</span></li>
+        <li><span>Depuis le logiciel : Paramètres, puis Mise à jour. Il vérifie la nouvelle version, la télécharge et lance l'installation.</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Dernière version</h3>
+      <div><b style="font:700 1.5rem var(--font-d)" id="n-ver">…</b></div>
+      <ul class="notes" id="n-list"></ul>
+      <div id="n-hist"></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <div class="head"><span class="eyebrow">Questions</span><h2>Ce qu'on nous demande souvent</h2></div>
+    <details><summary>Faut-il Internet pour utiliser Sejora ?</summary><p>Non. Le logiciel fonctionne entièrement sur votre ordinateur. Internet sert seulement à télécharger le logiciel et ses mises à jour.</p></details>
+    <details><summary>Que se passe-t-il pour mes données si je mets à jour ?</summary><p>Elles sont conservées. Elles sont rangées dans un dossier à part, et une sauvegarde est faite avant chaque mise à jour.</p></details>
+    <details><summary>Puis-je utiliser ma propre monnaie ?</summary><p>Oui. Vingt devises sont proposées dans la configuration, et vous pouvez saisir la vôtre. Les centimes suivent la monnaie : aucun en FCFA, deux ou trois pour les autres.</p></details>
+    <details><summary>Les réservations Booking.com ou Expedia arrivent-elles toutes seules ?</summary><p>Pas pour l'instant. Vous les saisissez dans Réservations en indiquant leur origine. Aucun lien automatique n'existe avec ces sites.</p></details>
+    <details><summary>Peut-on facturer dans une autre langue que celle du logiciel ?</summary><p>Oui. Chaque facture peut être émise en français, anglais, espagnol, portugais, allemand ou italien.</p></details>
+    <details><summary>Plusieurs ordinateurs peuvent-ils partager le même hôtel ?</summary><p>Pas encore. Aujourd'hui, les données vivent sur l'ordinateur où le logiciel est installé.</p></details>
+    <details><summary>L'ancienne version prend-elle de la place après une mise à jour ?</summary><p>Non. L'installation se fait dans le même dossier et remplace les fichiers du logiciel : il n'y a qu'une seule copie. Le fichier d'installation téléchargé par le logiciel est supprimé automatiquement à la prochaine ouverture. Seules quelques sauvegardes de sécurité de vos données sont gardées, en petit nombre.</p></details>
+    <details><summary>J'ai une ancienne copie installée ailleurs : comment la supprimer sans perdre mes données ?</summary><p>Ouvrez les Paramètres de Windows, puis Applications, cherchez Sejora et choisissez Désinstaller. La désinstallation ne touche jamais au dossier des données, où se trouvent vos clients, réservations et factures. Gardez simplement l'installation que vous utilisez.</p></details>
+    <details><summary>Quelle version de Windows faut-il ?</summary><p>Windows 10 ou 11.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row2">
+    <span><b style="color:var(--hero-ink);font-family:var(--font-d)">Sejora</b> · Logiciel de gestion hôtelière</span>
+    <span id="contact" hidden>Contact : <a id="contact-a" href="#"></a></span>
+  </div>
+</footer>
+
+<script>
+/* À renseigner : adresse du téléchargement et contact. Laisser vide tant que ce n'est pas prêt. */
+var SITE = { telechargement: "", contact: "" };
+
+(function(){
+  var racine = document.documentElement;
+  try { var t = localStorage.getItem('sejora-theme'); if (t) racine.setAttribute('data-theme', t); } catch(e){}
+  document.getElementById('theme').addEventListener('click', function(){
+    var sombre = racine.getAttribute('data-theme') === 'dark' ||
+      (!racine.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    var n = sombre ? 'light' : 'dark';
+    racine.setAttribute('data-theme', n);
+    try { localStorage.setItem('sejora-theme', n); } catch(e){}
+  });
+
+  function remplir(v){
+    var url = v.telechargement || SITE.telechargement;
+    var btn = document.getElementById('dl-btn');
+    if (url) { btn.href = url; btn.textContent = 'Télécharger la version ' + v.version; btn.removeAttribute('aria-disabled'); }
+    document.getElementById('v-num').textContent = v.version || '—';
+    document.getElementById('v-date').textContent = v.date || 'à venir';
+    document.getElementById('v-size').textContent = v.taille || 'à venir';
+    document.getElementById('n-ver').textContent = 'Version ' + (v.version || '—');
+    var l = document.getElementById('n-list');
+    (v.notes || []).forEach(function(n){ var li = document.createElement('li'); li.textContent = n; l.appendChild(li); });
+    var h = document.getElementById('n-hist');
+    if ((v.historique || []).length) {
+      var s = document.createElement('h3'); s.textContent = 'Versions précédentes'; h.appendChild(s);
+      v.historique.forEach(function(x){
+        var d = document.createElement('details'); var m = document.createElement('summary');
+        m.textContent = 'Version ' + x.version + (x.date ? ' · ' + x.date : ''); d.appendChild(m);
+        var u = document.createElement('ul'); u.className = 'notes'; (x.notes || []).forEach(function(n){ var li = document.createElement('li'); li.textContent = n; u.appendChild(li); });
+        d.appendChild(u); h.appendChild(d);
+      });
+    }
+  }
+  var defaut = { version: '1.0.3', date: '', taille: '', telechargement: '', notes: [], historique: [] };
+  remplir(defaut);
+  document.getElementById('n-list').innerHTML = ''; document.getElementById('n-hist').innerHTML = '';
+  fetch('version.json', {cache:'no-store'}).then(function(r){ return r.json(); })
+    .then(function(v){ document.getElementById('n-list').innerHTML=''; document.getElementById('n-hist').innerHTML=''; remplir(v); })
+    .catch(function(){ remplir(defaut); });
+
+  /* animations : chiffres qui montent, apparition des blocs, petite démonstration dans la fenêtre */
+  var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calme) {
+    document.querySelectorAll('[data-n]').forEach(function(b){
+      var cible = +b.getAttribute('data-n'); if (!cible) return; var t0 = performance.now();
+      (function pas(t){ var p = Math.min((t - t0) / 1100, 1); b.textContent = Math.round(cible * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(pas); })(t0);
+    });
+    if ('IntersectionObserver' in window) {
+      var vu = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('pop'); vu.unobserve(e.target); } }); }, {threshold:.15});
+      document.querySelectorAll('.f, .panel, .reqs>div, .dl, details, .split>div').forEach(function(el){
+        var r = el.getBoundingClientRect(); if (r.top > innerHeight) vu.observe(el);
+      });
+    }
+    var occ = document.getElementById('occ'), pay = document.getElementById('payB'), lig = document.getElementById('ligneB'), etat = false;
+    setInterval(function(){
+      etat = !etat;
+      occ.textContent = etat ? '9 / 12' : '8 / 12';
+      pay.textContent = etat ? 'Soldé' : 'Reste à payer';
+      pay.className = etat ? 'st-ok' : 'st-w';
+      lig.classList.add('flash'); setTimeout(function(){ lig.classList.remove('flash'); }, 900);
+    }, 3600);
+  }
+
+  if (SITE.contact) { document.getElementById('contact').hidden = false; var a = document.getElementById('contact-a'); a.textContent = SITE.contact; a.href = 'mailto:' + SITE.contact; }
+})();
+</script>
