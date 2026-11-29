@@ -139,6 +139,14 @@ details p{padding:0 0 18px;color:var(--muted);max-width:70ch}
 footer{background:var(--hero);color:var(--hero-muted);padding-block:44px;font-size:.92rem}
 footer .row2{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 footer a{color:var(--hero-ink)}
+footer .fmarque{display:flex;align-items:center;gap:14px}
+footer .fmarque img{width:44px;height:44px;object-fit:contain}
+footer .fmarque b{display:block;color:var(--hero-ink);font-family:var(--font-d);font-size:1.15rem;line-height:1.2}
+footer .fmarque span{display:block;font-size:.88rem}
+footer .fcontact{display:flex;flex-direction:column;gap:4px;text-align:right}
+footer .fcontact a{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-end}
+footer .fbas{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:.82rem}
+@media(max-width:640px){footer .fcontact{text-align:left}footer .fcontact a{align-self:flex-start}}
 
 /* animations (toutes éteintes si le visiteur préfère moins de mouvement) */
 @keyframes monte{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -361,14 +369,21 @@ footer a{color:var(--hero-ink)}
 
 <footer>
   <div class="wrap row2">
-    <span><b style="color:var(--hero-ink);font-family:var(--font-d)">Sejora</b> · Logiciel de gestion hôtelière</span>
-    <span id="contact" hidden>Contact : <a id="contact-a" href="#"></a></span>
+    <div class="fmarque">
+      <img src="logo.png" alt="" width="44" height="44">
+      <div><b>Sejora</b><span>Logiciel de gestion hôtelière</span></div>
+    </div>
+    <div class="fcontact">
+      <span>Une question ? Écrivez-nous</span>
+      <a id="contact-a" href="mailto:sejoracontact@gmail.com">sejoracontact@gmail.com</a>
+    </div>
   </div>
+  <div class="wrap fbas">© <span id="annee">2026</span> Sejora. Tous droits réservés.</div>
 </footer>
 
 <script>
 /* À renseigner : adresse du téléchargement et contact. Laisser vide tant que ce n'est pas prêt. */
-var SITE = { telechargement: "", contact: "" };
+var SITE = { telechargement: "", contact: "sejoracontact@gmail.com" };
 
 (function(){
   var racine = document.documentElement;
@@ -432,6 +447,6 @@ var SITE = { telechargement: "", contact: "" };
     }, 3600);
   }
 
-  if (SITE.contact) { document.getElementById('contact').hidden = false; var a = document.getElementById('contact-a'); a.textContent = SITE.contact; a.href = 'mailto:' + SITE.contact; }
+  
 })();
 </script>
