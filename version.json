@@ -1,14 +1,15 @@
 {
   "version": "1.0.1",
-  "date": "28/11/2026",
-  "taille": "",
-  "telechargement": "",
+  "date": "29 novembre 2026",
+  "taille": "204 Mo",
+  "telechargement": "https://github.com/Al-Mustafa500/sejora/releases/download/v1.0.1/Sejora-Setup-1.0.1.exe",
+  "sha256": "b68794c0d259c692148bebc7e62999ab4438a74eda384679c46ac553de637a3c",
   "notes": [
     "Gestion des réservations, des clients, des chambres et des paiements",
     "Factures PDF dans 6 langues, taxe et identifiant fiscal configurables",
     "Vingt devises, avec centimes quand la monnaie en a",
-    "Application disponible en 11 langues"
+    "Application disponible en 11 langues",
+    "Administrateur : changement de chambre, renégociation du prix et chambre pour un accompagnant depuis la fiche client"
   ],
-  "historique": [],
-  "sha256": ""
+  "historique": []
 }
