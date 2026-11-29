@@ -1,4 +1,6 @@
 <title>Sejora</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,8 +37,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hero);color:var(--hero-ink);border-bottom:1px solid #ffffff1f}
 .bar{display:flex;align-items:center;gap:20px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font:800 1.25rem var(--font-d);text-decoration:none;letter-spacing:-.02em}
-.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,#3D6BFF,#1A3FB5);display:grid;place-items:center;position:relative}
-.logo i img{width:100%;height:100%;border-radius:9px;object-fit:cover;position:absolute;inset:0}
+.logo i{width:34px;height:34px;border-radius:9px;background:transparent;display:grid;place-items:center;position:relative}
+.logo i img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
 .logo i.img::after{display:none}
 .logo i::after{content:"";width:12px;height:14px;border:2px solid var(--accent);border-radius:2px 2px 0 0;border-bottom:none;display:block}
 nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
