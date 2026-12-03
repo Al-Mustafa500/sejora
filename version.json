@@ -1,9 +1,9 @@
 {
-  "version": "1.0.8",
-  "date": "2 décembre 2026",
+  "version": "1.1.0",
+  "date": "3 décembre 2026",
   "taille": "204 Mo",
-  "telechargement": "https://github.com/Al-Mustafa500/sejora/releases/download/v1.0.8/Sejora-Setup-1.0.8.exe",
-  "sha256": "7166b01639d5f89b612803adc18c212426b2b1724b4efbd1d9cac849f5a96d8d",
+  "telechargement": "https://github.com/Al-Mustafa500/sejora/releases/download/v1.1.0/Sejora-Setup-1.1.0.exe",
+  "sha256": "97f72923e22e45a8c33bc759fecaa7a0fa1336f612dcd797a3d660961f0bd481",
   "notes": [
     "Impression directe des factures sur l'imprimante de l'ordinateur",
     "Nouvelle page Restaurant : menu, commandes ajoutées aux dépenses du client et à sa facture",
@@ -12,6 +12,28 @@
     "Graphiques en barres fines ou en courbes, au choix"
   ],
   "historique": [
+    {
+      "version": "1.0.9",
+      "date": "3 décembre 2026",
+      "notes": [
+        "Impression directe des factures sur l'imprimante de l'ordinateur",
+        "Nouvelle page Restaurant : menu, commandes ajoutées aux dépenses du client et à sa facture",
+        "Comptabilité clarifiée : les achats d'un côté, les ventes aux clients de l'autre",
+        "Exporter et importer les données pour changer d'ordinateur",
+        "Graphiques en barres fines ou en courbes, au choix"
+      ]
+    },
+    {
+      "version": "1.0.8",
+      "date": "2 décembre 2026",
+      "notes": [
+        "Impression directe des factures sur l'imprimante de l'ordinateur",
+        "Nouvelle page Restaurant : menu, commandes ajoutées aux dépenses du client et à sa facture",
+        "Comptabilité clarifiée : les achats d'un côté, les ventes aux clients de l'autre",
+        "Exporter et importer les données pour changer d'ordinateur",
+        "Graphiques en barres fines ou en courbes, au choix"
+      ]
+    },
     {
       "version": "1.0.7",
       "date": "2 décembre 2026",
