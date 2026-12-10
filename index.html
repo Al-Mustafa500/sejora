@@ -134,7 +134,10 @@ details+details{margin-top:10px}
 summary{cursor:pointer;padding:18px 0;font:600 1.02rem var(--font-d);list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--brand)}
-details[open] summary::after{content:"\2212"}
+details[open]>summary::after{content:"\2212"}
+details.hist-tout{background:none;border:0;padding:0}
+details.hist-tout>summary{padding:10px 0;font-size:1.05rem}
+details.hist-tout>details{margin-top:10px}
 details p{padding:0 0 18px;color:var(--muted);max-width:70ch}
 footer{background:var(--hero);color:var(--hero-muted);padding-block:44px;font-size:.92rem}
 footer .row2{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
@@ -412,12 +415,14 @@ var SITE = { telechargement: "", contact: "sejoracontact@gmail.com" };
     (v.notes || []).forEach(function(n){ var li = document.createElement('li'); li.textContent = n; l.appendChild(li); });
     var h = document.getElementById('n-hist');
     if ((v.historique || []).length) {
-      var s = document.createElement('h3'); s.textContent = 'Versions précédentes'; h.appendChild(s);
+      var tout = document.createElement('details'); tout.className = 'hist-tout';
+      var st = document.createElement('summary'); st.textContent = 'Versions précédentes (' + v.historique.length + ')'; tout.appendChild(st);
+      h.appendChild(tout);
       v.historique.forEach(function(x){
         var d = document.createElement('details'); var m = document.createElement('summary');
         m.textContent = 'Version ' + x.version + (x.date ? ' · ' + x.date : ''); d.appendChild(m);
         var u = document.createElement('ul'); u.className = 'notes'; (x.notes || []).forEach(function(n){ var li = document.createElement('li'); li.textContent = n; u.appendChild(li); });
-        d.appendChild(u); h.appendChild(d);
+        d.appendChild(u); tout.appendChild(d);
       });
     }
   }
