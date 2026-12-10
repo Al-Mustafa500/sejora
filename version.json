@@ -1,9 +1,9 @@
 {
-  "version": "1.1.0",
-  "date": "3 décembre 2026",
+  "version": "1.1.1",
+  "date": "10 décembre 2026",
   "taille": "204 Mo",
-  "telechargement": "https://github.com/Al-Mustafa500/sejora/releases/download/v1.1.0/Sejora-Setup-1.1.0.exe",
-  "sha256": "97f72923e22e45a8c33bc759fecaa7a0fa1336f612dcd797a3d660961f0bd481",
+  "telechargement": "https://github.com/Al-Mustafa500/sejora/releases/download/v1.1.1/Sejora-Setup-1.1.1.exe",
+  "sha256": "7cb2773c729b7a9b514b18207c4f5794661fb579881afd3c272f9dd37b5d9172",
   "notes": [
     "Impression directe des factures sur l'imprimante de l'ordinateur",
     "Nouvelle page Restaurant : menu, commandes ajoutées aux dépenses du client et à sa facture",
@@ -12,6 +12,17 @@
     "Graphiques en barres fines ou en courbes, au choix"
   ],
   "historique": [
+    {
+      "version": "1.1.0",
+      "date": "3 décembre 2026",
+      "notes": [
+        "Impression directe des factures sur l'imprimante de l'ordinateur",
+        "Nouvelle page Restaurant : menu, commandes ajoutées aux dépenses du client et à sa facture",
+        "Comptabilité clarifiée : les achats d'un côté, les ventes aux clients de l'autre",
+        "Exporter et importer les données pour changer d'ordinateur",
+        "Graphiques en barres fines ou en courbes, au choix"
+      ]
+    },
     {
       "version": "1.0.9",
       "date": "3 décembre 2026",
